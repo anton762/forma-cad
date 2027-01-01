@@ -1,8 +1,21 @@
-# FORMA CAD Studio 5.1 · RC1
+# FORMA CAD Studio 5.1 · RC2
+
+[Otvoriť aplikáciu](https://anton762.github.io/forma-cad/) · [English calculators](https://anton762.github.io/forma-cad/energia.html?lang=en) · [Nahlásiť chybu](https://github.com/anton762/forma-cad/issues/new?template=bug.md)
 
 Slovenská výučbová aplikácia pre študentov technických zariadení budov. Knižnica obsahuje 6 pôdorysov a 168 blokov. V energetickom module môžeš porovnať dva návrhy a vytlačiť výpočet.
 
 [English guide](docs/EN.md) · [Zmeny](CHANGELOG.md) · [Ako prispieť](CONTRIBUTING.md)
+
+## Vyskúšaj bez znalosti CAD
+
+- [Koľko stojí svietenie?](https://anton762.github.io/forma-cad/energia.html?tool=cost) Porovnaj žiarovky s príkonom 60 W a 9 W pri piatich hodinách denne. Za 365 dní je rozdiel 93,075 kWh. Pri vzorovej cene 0,20 €/kWh ušetríš po zaokrúhlení 18,62 €.
+- [Kedy sa vráti investícia do fotovoltiky?](https://anton762.github.io/forma-cad/energia.html?tool=payback) Zmeň podiel výroby využitej doma z 50 % na 75 %. Ostatné vstupy nechaj rovnaké. Porovnaj čistý ročný prínos a čas návratnosti.
+
+Tlačidlo **Kopírovať A do B** prepíše druhý variant hodnotami prvého. Zmeň jeden údaj a sleduj jeho vplyv. **Kopírovať odkaz** uloží do odkazu čísla oboch variantov a zvolený jazyk. Ktokoľvek s odkazom hodnoty uvidí.
+
+![Porovnanie energie](docs/lab.png)
+
+## Knižnica pre technické školy
 
 ![Knižnica výkresov](docs/cad.png)
 
@@ -13,12 +26,14 @@ Slovenská výučbová aplikácia pre študentov technických zariadení budov. 
 3. Zmeň výnos variantu B na 875. Výroba sa vyrovná. Prečo môže viac panelov na horšie orientovanej streche vyrobiť rovnako veľa energie?
 4. Klikni na **Tlačiť / PDF** a v systémovom dialógu zvoľ uloženie do PDF, ak ho zariadenie podporuje. Vstupy modulu sa po obnovení stránky vrátia na vzorové hodnoty.
 
-![Porovnanie výroby](docs/lab.png)
+
 
 ## Predpoklady
 
 | Model | Čo zadáš | Výsledok |
 |---|---|---|
+| Spotrebiče | príkon, hodiny denne, počet dní, cena za kWh | spotreba a cena bez fixných poplatkov |
+| Návratnosť FV | čistá investícia, výroba, vlastná spotreba, ceny a ročné náklady | jednoduchá návratnosť bez úrokov a degradácie |
 | Fotovoltika | počet, Wp a ročný výnos po stratách | ročná energia bez časového profilu |
 | Batéria | kWh, využitá hĺbka vybitia, účinnosť a odber | čas pri stálom výkone |
 | Ohrev vody | litre, dve teploty a účinnosť | energia na jednorazový ohrev |
@@ -34,4 +49,4 @@ Pred aktualizáciou zálohuj projekty ako JSON. Vo VirtualHome použi DXF / JSON
 
 ## Vydanie a licencia
 
-Pred zlúčením s hlavnou vetvou porovnaj zmeny podľa [postupu vydania](docs/RELEASE.md). Licencia MIT v LICENSE-MODEL sa vzťahuje na nové súbory energia.html, model.js, lab.js, model.test.js a smoke.py. Vložený kód Arjuna Barretta a Three.js si zachováva pôvodné oznámenia MIT v index.html a VirtualHome. Tento balík neudeľuje novú licenciu na ostatné staršie súbory, výkresy ani grafiku.
+[Kontrola vydania](docs/RELEASE.md) · [Rozsah licencií](docs/LICENSES.md) Licencia MIT v LICENSE-MODEL sa vzťahuje na nové súbory energia.html, model.js, lab.js, model.test.js a smoke.py. Vložený kód Arjuna Barretta a Three.js si zachováva pôvodné oznámenia MIT v index.html a VirtualHome. Tento balík neudeľuje novú licenciu na ostatné staršie súbory, výkresy ani grafiku.

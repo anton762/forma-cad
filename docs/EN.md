@@ -1,5 +1,12 @@
 # FORMA CAD Studio 5.1 · English guide
 
+[Open the English tools](https://anton762.github.io/forma-cad/energia.html?lang=en) · [Report a bug](https://github.com/anton762/forma-cad/issues/new?template=bug.md)
+
+- [Appliance cost](https://anton762.github.io/forma-cad/energia.html?tool=cost&lang=en) compares electricity use and cost without fixed fees. At five hours daily, switching from 60 W to 9 W saves 93.075 kWh over 365 days.
+- [Solar payback](https://anton762.github.io/forma-cad/energia.html?tool=payback&lang=en) divides net investment by yearly avoided purchases plus export revenue minus maintenance. A nonpositive annual benefit gives no payback. Prices and production remain constant.
+
+Choose **Copy A to B** to compare a single change. **Copy link** includes both sets of inputs in the URL. Anyone with the link can see those numbers.
+
 The main Slovak interface includes six floor plans, 168 CAD blocks, six basic calculators and VirtualHome. The energy comparison page supports English and Slovak.
 
 Run `python -m http.server 8000 --bind 127.0.0.1` in the repository root. Open http://127.0.0.1:8000/ and select **Energetické výpočty**, then **EN**. On HTTPS, wait for the offline indicator on the main page before disconnecting. WebGL is required for 3D. Export projects to JSON before updates or clearing site data.

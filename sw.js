@@ -1,4 +1,4 @@
-const root=self.registration.scope, prefix='forma-cad/'+root+'/', cacheName=prefix+'5.1.0-rc1'
+const root=self.registration.scope, prefix='forma-cad/'+root+'/', cacheName=prefix+'5.1.0-rc2'
 const files=['index.html','energia.html','model.js','lab.js','install.js','manifest.webmanifest','icon-192.png','icon-512.png','mask-512.png'].map(n=>new URL(n,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName)
