@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domácnosť · FORMA CAD</title><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#102744">
+<link rel="stylesheet" href="domov.css"></head><body>
+<header><div class="wrap row"><a class="brand" href="./index.html"><img src="icon-192.png" width="32" height="32" alt=""> FORMA CAD</a>
+<a id="lab" href="energia.html"></a><button id="lang">EN</button></div></header>
+<main class="wrap">
+<div class="row lead"><div><small id="kicker"></small><h1></h1></div><div class="row tools"><button id="print">PDF</button><button id="csv">CSV</button><button id="files"></button></div></div>
+<div class="row options"><div class="row tabs"><button id="a"></button><button id="b"></button></div><button id="clone"></button><button id="undo" hidden></button><span id="saved"></span></div>
+<section id="chart" class="hero"><div class="stats"><div><span id="period"></span><strong id="price"></strong></div>
+<div><span id="usage"></span><strong id="energy"></strong></div><div><span id="annual"></span><strong id="year"></strong></div></div>
+<div id="delta" aria-live="polite"></div><div class="row caption"><b id="profile"></b><span id="peak"></span></div>
+<div id="bars"></div><div id="times"></div><div id="hour"></div></section>
+<a class="shortcut" href="#pricing" id="quick"></a><div class="columns">
+<section class="sheet"><div class="row"><h2 id="devices"></h2><button class="primary" id="add"></button></div>
+<div id="list"></div></section>
+<aside id="pricing"><section class="sheet"><div class="row"><h2 id="tariff"></h2><button id="rates"></button></div><div id="terms"></div></section>
+<section class="sheet"><h2 id="potential"></h2><div id="advice"></div></section><a class="shortcut" href="#chart" id="top"></a></aside>
+</div>
+<details><summary id="method"></summary><p id="notes"></p></details>
+<footer class="row"><span id="privacy"></span><a id="issue" href="https://github.com/anton762/forma-cad/issues/new?template=bug.md" target="_blank" rel="noopener"></a></footer>
+</main>
+<dialog><form id="form"><div class="row"><h2 id="caption"></h2><button type="button" id="close" aria-label="Close">✕</button></div>
+<div id="fields"></div><p role="alert" id="error"></p><div class="row"><button id="delete" type="button"></button><button class="primary" id="save"></button></div></form></dialog>
+<script src="household.js"></script><script src="domov.js"></script></body></html>

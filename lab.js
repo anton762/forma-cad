@@ -40,6 +40,8 @@ function render(){
  $('#note').textContent=t('Odkaz zahrnie čísla oboch variantov.','The link includes both sets of numbers.')
  $('#same').textContent=t('Kopírovať A do B','Copy A to B')
  $('#lang').textContent=t('EN','SK')
+ $('#homePlan').textContent=t('Domácnosť','Household')
+ $('#homePlan').href=t('domov.html','domov.html?lang=en')
  $('#print').textContent=t('Tlačiť / PDF','Print / PDF')
  $('#reset').textContent=t('Obnoviť vzorové hodnoty','Reset example')
  $('nav').replaceChildren(...labels.map((l,i)=>{

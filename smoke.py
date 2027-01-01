@@ -51,7 +51,59 @@ with sync_playwright() as pw:
  assert 'No payback' in p.locator('#chart').inner_text()
  assert 'Infinity' not in p.locator('body').inner_text()
  assert len(p.pdf(format='A4'))>5000
+ p.goto(url)
+ p.goto(p.locator('a[href="./domov.html"]').evaluate('(a)=>a.href'))
+ assert '478,95' in p.locator('#year').inner_text()
+ assert p.locator('#bars button').count()==24
+ if '--docs' in sys.argv:p.screenshot(path='docs/household.png',full_page=True)
+ for w in [320,360,412,768,1280]:
+  p.set_viewport_size({'width':w,'height':860})
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),w
+  p.locator('#add').click()
+  assert p.evaluate('document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth')
+  p.locator('#close').click()
+ p.on('dialog',lambda dialog:dialog.accept())
+ p.locator('#clone').click()
+ p.locator('#advice button').click()
+ assert '93,44' in p.locator('#delta').inner_text()
+ p.reload()
+ p.locator('#b').click()
+ assert '93,44' in p.locator('#delta').inner_text()
+ p.locator('#rates').click()
+ p.locator('#in-from').select_option('24')
+ p.locator('#save').click()
+ assert p.locator('#advice button').count()==0
+ p.locator('#undo').click()
+ assert '93,44' in p.locator('#delta').inner_text()
+ p.locator('#add').click()
+ p.locator('#in-preset').select_option('8')
+ p.locator('#in-name').fill('Tablet <b>test</b>')
+ p.locator('#save').click()
+ assert p.locator('.device').count()==7 and p.locator('.name b').count()==0
+ p.locator('.toggle').last.uncheck()
+ assert '93,44' in p.locator('#delta').inner_text()
+ p.locator('#files').click()
+ with p.expect_download() as save:
+  p.locator('#fields button').first.click()
+ backup=save.value.path()
+ p.locator('#close').click()
+ p.locator('.device button').last.click()
+ p.locator('#delete').click()
+ assert p.locator('.device').count()==6
+ p.locator('#files').click()
+ p.locator('input[type=file]').set_input_files(backup)
+ p.locator('dialog').wait_for(state='hidden')
+ assert p.locator('.device').count()==7
+ with p.expect_download() as export:
+  p.locator('#csv').click()
+ assert 'Tablet' in export.value.path().read_text()
+ p.locator('#lang').click()
+ assert 'Home energy' in p.locator('h1').inner_text()
+ assert len(p.pdf(format='A4'))>5000
  c.set_offline(True)
+ p.reload()
+ assert p.locator('.device').count()==7
+ p.goto(url+'energia.html')
  p.reload()
  assert p.locator('#chart div').count()==2
  p.goto(url)

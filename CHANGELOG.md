@@ -1,5 +1,12 @@
 # História zmien
 
+## 5.2.0 · 2027-01-01
+
+- Plánovač domácnosti s dvoma variantmi, dvoma tarifami a grafom dennej spotreby.
+- Posun spotrebiča po 15 minútach vrátane prechodu cez polnoc.
+- Lokálne ukladanie, krok späť, záloha oboch plánov v JSON, prehľad v CSV a tlač.
+- Slovenská a anglická verzia plánovača, prístup z knižnice aj kalkulačiek.
+
 ## 5.1.0-rc.2 · 2027-01-01
 
 - Pribudli náklady na spotrebiče a jednoduchá návratnosť fotovoltiky v slovenčine aj angličtine.

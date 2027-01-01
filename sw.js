@@ -1,5 +1,5 @@
-const root=self.registration.scope, prefix='forma-cad/'+root+'/', cacheName=prefix+'5.1.0-rc2'
-const files=['index.html','energia.html','model.js','lab.js','install.js','manifest.webmanifest','icon-192.png','icon-512.png','mask-512.png'].map(n=>new URL(n,root).href)
+const root=self.registration.scope, prefix='forma-cad/'+root+'/', cacheName=prefix+'5.2.0'
+const files=['index.html','domov.html','domov.css','domov.js','household.js','energia.html','model.js','lab.js','install.js','manifest.webmanifest','icon-192.png','icon-512.png','mask-512.png'].map(n=>new URL(n,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(cacheName)
  await c.addAll(files.map(u=>new Request(u,{cache:'reload'})))

@@ -1,10 +1,27 @@
-# FORMA CAD Studio 5.1 · RC2
+# FORMA CAD Studio 5.2
 
 [Otvoriť aplikáciu](https://anton762.github.io/forma-cad/) · [English calculators](https://anton762.github.io/forma-cad/energia.html?lang=en) · [Nahlásiť chybu](https://github.com/anton762/forma-cad/issues/new?template=bug.md)
 
 Slovenská výučbová aplikácia pre študentov technických zariadení budov. Knižnica obsahuje 6 pôdorysov a 168 blokov. V energetickom module môžeš porovnať dva návrhy a vytlačiť výpočet.
 
 [English guide](docs/EN.md) · [Zmeny](CHANGELOG.md) · [Ako prispieť](CONTRIBUTING.md)
+
+## Spotreba domácnosti
+
+[Otvoriť plánovač](https://anton762.github.io/forma-cad/domov.html) · [English version](https://anton762.github.io/forma-cad/domov.html?lang=en)
+
+![Plánovanie spotreby domácnosti s hodinovým grafom](docs/household.png)
+
+**Čo sa zmení, ak sa voda ohrieva v lacnejšej tarife?**
+
+1. Otvor vzorový plán A. Stlač **Kopírovať A → B**. Potvrdením prepíšeš plán B.
+2. V pláne B nájdi **Čo sa dá presunúť?** a vyskúšaj navrhnutý presun ohrevu vody z 18.00 na 22.00.
+3. Porovnaj grafy. Pri výkone 1,6 kW počas 2 h denne ostáva spotreba 3,2 kWh denne. Rozdiel ročných nákladov je 3,2 × (0,22 − 0,14) × 365 = **93,44 €**. Ide o príklad so vzorovými cenami. Model neovláda zariadenia.
+4. Pre vlastný výpočet použi **Projekt → Prázdny plán**, nastav tarifu, pridaj spotrebiče. Rátaj s priemerným príkonom počas prevádzky. Každý spotrebič má jeden denný interval. Pri viacerých intervaloch pridaj samostatné položky.
+
+Model opakuje rovnaký deň 365-krát. Štvrťhodinové intervaly môžu prechádzať polnocou. Druhá cena platí od začiatku zadaného intervalu po jeho koniec, rovnaké časy ju vypnú. Ročné náklady zahŕňajú 12 paušálov. Algoritmus porovná všetkých 96 štartov jednotlivých zariadení. Prevádzkové obmedzenia, sezónnosť a dostupnosť konkrétnej tarify musí zohľadniť používateľ.
+
+**Záloha** cez Projekt → Stiahnuť JSON obsahuje oba plány. CSV a tlač sa týkajú vybraného plánu. Údaje ostávajú v prehliadači, vymazaním úložiska o ne môžeš prísť.
 
 ## Vyskúšaj bez znalosti CAD
 
@@ -49,4 +66,4 @@ Pred aktualizáciou zálohuj projekty ako JSON. Vo VirtualHome použi DXF / JSON
 
 ## Vydanie a licencia
 
-[Kontrola vydania](docs/RELEASE.md) · [Rozsah licencií](docs/LICENSES.md) Licencia MIT v LICENSE-MODEL sa vzťahuje na nové súbory energia.html, model.js, lab.js, model.test.js a smoke.py. Vložený kód Arjuna Barretta a Three.js si zachováva pôvodné oznámenia MIT v index.html a VirtualHome. Tento balík neudeľuje novú licenciu na ostatné staršie súbory, výkresy ani grafiku.
+[Kontrola vydania](docs/RELEASE.md) · [Rozsah licencií](docs/LICENSES.md) Licencia MIT v LICENSE-MODEL sa vzťahuje na nové súbory energia.html, model.js, lab.js, model.test.js, smoke.py, domov.html, domov.css, domov.js a household.js. Vložený kód Arjuna Barretta a Three.js si zachováva pôvodné oznámenia MIT v index.html a VirtualHome. Tento balík neudeľuje novú licenciu na ostatné staršie súbory, výkresy ani grafiku.
